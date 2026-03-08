@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Manisha ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:#ffdbe6;
+font-family:Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:black;
+}
+
+/* envelope */
+
+#envelope{
+width:240px;
+height:160px;
+background:#ff9bb3;
+position:relative;
+cursor:pointer;
+border-radius:6px;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+transition:transform 0.6s;
+}
+
+#envelope:hover{
+transform:scale(1.05);
+}
+
+#envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-bottom:80px solid #ffb6c8;
+}
+
+#envelope span{
+position:absolute;
+bottom:12px;
+font-weight:bold;
+}
+
+/* letter */
+
+#letter{
+display:none;
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:90%;
+max-height:80vh;
+overflow:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+#text{
+white-space:pre-line;
+line-height:1.6;
+font-size:16px;
+}
+
+/* falling animation */
+
+.heart,.petal{
+position:fixed;
+top:-10px;
+pointer-events:none;
+animation:fall linear infinite;
+}
+
+.heart{
+color:#ff4d6d;
+font-size:18px;
+}
+
+.petal{
+font-size:22px;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* heart burst */
+
+.burst{
+position:fixed;
+font-size:24px;
+animation:burst 1.2s ease-out forwards;
+}
+
+@keyframes burst{
+0%{opacity:1;transform:scale(1);}
+100%{opacity:0;transform:translateY(-120px) scale(2);}
+}
+
+/* final screen */
+
+#final{
+display:none;
+position:absolute;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+background:#ffdbe6;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="envelope">
+<span>Tap to open ❤️</span>
+</div>
+
+<div id="letter">
+<h2>To my sweetheart MANISHA ❤️</h2>
+<p id="text"></p>
+</div>
+
+<div id="final">
+❤️ Stay with me forever ❤️
+<br><br>
+I LOVE YOU MANISHA
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c2c6e59c0.mp3?filename=romantic-piano-110624.mp3">
+</audio>
+
+<script>
+
+const message = `It's nothing special but I felt like I should say it.
+You are the best gift I got from God in my life. It's been 8 months we started dating but I liked you before that.
+
+I am very happy that I was able to tell you my feelings or else I would have regretted it a lot.
+
+We fight, we cry, we fix and greatest of that all we stay.
+
+I sometimes think what would have been my life if I never met you. If that would have happened I might have been single till now 😅😅 because mai jitna himmat dikha ke tumko apne feelings ka btaya tha utna sayad nhi dikha pata agar koi aur hota.
+
+Aur mai bohot khush hnu ki tumne mujhe choose kiya aur kr rhe ho bhale mai itni saari galtiyan krta hnu, tumhe bura lgta hai fir bhi tum mujhe chance dete ho.
+
+Chalo bhagwan se itna hee chaiye sab theek rahe ladte rhe, jhagadte rhe, suljhaate rhe, manate rhe.
+
+Sorry sorry ka line lga de... Bas itna chahiye ki humesha saath rhe 🫂🫂🫂
+
+I LOVE YOU MERI JAAN.
+I LOVE YOU SO SO MUCH ❤️❤️❤️❤️❤️❤️❤️❤️❤️`;
+
+let i=0;
+
+function typing(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typing,40);
+}else{
+heartBurst();
+setTimeout(showFinal,3000);
+}
+}
+
+document.getElementById("envelope").onclick=function(){
+this.style.display="none";
+document.getElementById("letter").style.display="block";
+document.getElementById("music").play();
+typing();
+}
+
+/* falling hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+
+/* petals */
+
+function createPetal(){
+const petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌸";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(5+Math.random()*4)+"s";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),9000);
+}
+
+setInterval(createHeart,900);
+setInterval(createPetal,600);
+
+/* heart burst */
+
+function heartBurst(){
+for(let i=0;i<25;i++){
+const h=document.createElement("div");
+h.className="burst";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="50%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1200);
+}
+}
+
+/* final message */
+
+function showFinal(){
+document.getElementById("letter").style.display="none";
+document.getElementById("final").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
